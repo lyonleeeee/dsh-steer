@@ -85,7 +85,7 @@ dsh plugin --profile <profile> add github:lyonleeeee/dsh-steer
 npm test
 ```
 
-38 个用例，覆盖状态机（含步切换归零）、附件链路（含宿主不支持时的 501 分支）、路由错误码、语言处理，以及客户端的纯显示逻辑。零依赖，跑在 `node --test` 上。
+40 个用例，覆盖状态机（含步切换归零）、附件链路（含宿主不支持时的 501 分支）、路由错误码、语言处理，以及客户端的纯显示逻辑。零依赖，跑在 `node --test` 上。
 
 ## 刻意不做的事
 
@@ -184,7 +184,7 @@ Request bodies are capped in two tiers: 3 KB for text only, 48 MB with attachmen
 npm test
 ```
 
-38 cases covering the state machine (including the per-step reset), the attachment path (including the 501 branch when the host has no attachment service), route error codes, language handling, and the client's pure display logic. Zero dependencies, running on `node --test`.
+40 cases covering the state machine (including the per-step reset), the attachment path (including the 501 branch when the host has no attachment service), route error codes, language handling, and the client's pure display logic. Zero dependencies, running on `node --test`.
 
 ## Deliberately out of scope
 
