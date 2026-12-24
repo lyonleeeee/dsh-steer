@@ -125,3 +125,11 @@ test('portal 浮层根节点挂 ref，outside-click 判断覆盖三个根（静�
   assert.match(clientSrc, /isInsideOverlay\(e\.target, \[wrapRef, popRef, shellRef\]\)/, 'onDown 必须同时判断三个根')
   assert.doesNotMatch(clientSrc, /!wrapRef\.current\.contains\(e\.target\)/, '不得退回只看 wrapRef 的旧判断')
 })
+
+test('mergeHist：host 历史条目自带 status 时（超出 steer 数组上限的老条目）照样生效', () => {
+  const host = [{ id: 'old', at: 100, text: '早先那条', atts: [], status: 'claimed', claimedTurn: 2, claimedStep: 1 }]
+  const out = T.mergeHist(host, [], [])
+  assert.equal(out[0].status, 'claimed', '状态写在历史条目里也要认，别退化成未读取')
+  assert.equal(out[0].claimedTurn, 2)
+  assert.equal(out[0].claimedStep, 1)
+})
