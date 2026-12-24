@@ -383,3 +383,27 @@ test('落盘 + 恢复：带图的插话重启后仍取得到完整附件 ref（�
   assert.equal(img._out.status, 200)
   assert.equal(String(img._out.body), 'abc')
 })
+
+test('回填：会话日志里的指导消息 = 当时已读过（claim 才写日志），并带上所在轮/步', async () => {
+  const records = [
+    { type: 'event', event: { type: 'step/start', seq: 10, time: 1000, data: { turn: 5, step: 10 } } },
+    {
+      type: 'event',
+      event: {
+        type: 'user/message', seq: 11, time: 2000,
+        data: { id: 'msg-old', role: 'user', content: [{ type: 'text', text: '升级前的旧插话' }], source: { kind: 'dsh-steer', form: 'guidance', plugin: 'dsh-steer' } },
+      },
+    },
+  ]
+  const sc = { follow: async function* () { yield { type: 'snapshot', records } } }
+  const { route } = makeCtx({ sessionController: sc })
+  const res = makeRes()
+  await route.handler(makeReq({ method: 'GET', url: '/dsh-steer/state?session=' + SID }), res)
+  await new Promise((r) => setTimeout(r, 30))          // 等 SSE 路由里异步的 backfill 推完
+  const frames = res._out.body.split('\n\n').filter((x) => x.startsWith('data: '))
+  const snap = JSON.parse(frames[frames.length - 1].replace(/^data: /, ''))
+  assert.equal(snap.history.length, 1)
+  assert.equal(snap.history[0].status, 'claimed', '旧条目不该一直挂在「未读取」')
+  assert.equal(snap.history[0].claimedTurn, 5)
+  assert.equal(snap.history[0].claimedStep, 10)
+})

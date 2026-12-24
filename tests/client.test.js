@@ -133,3 +133,10 @@ test('mergeHist：host 历史条目自带 status 时（超出 steer 数组上限
   assert.equal(out[0].claimedTurn, 2)
   assert.equal(out[0].claimedStep, 1)
 })
+
+test('markOf：claimed 但不知道第几轮（回填的老条目）→ 显示「已读取」，不是 T?', () => {
+  const L = T.STR.zh
+  const c = T.markOf({ status: 'claimed' }, L, false)
+  assert.equal(c.cls, 'ok')
+  assert.equal(c.mark, L.read)
+})
