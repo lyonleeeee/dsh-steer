@@ -51,7 +51,9 @@ dsh plugin --profile <profile> add github:lyonleeeee/dsh-steer
 - · 已送达，还没被读
 - ✗ 未读取，回合已结束或消息被丢弃
 
-点任意一条可以把原文回填到输入框；未读取的可以一键重发，重发会带上原来的附件，不需要重新上传。历史只收本插件发出的插话，主对话框里的聊天记录不算。
+点任意一条可以把原文回填到输入框；未读取的可以一键重发，重发会带上原来的附件，不需要重新上传。插话里的图片给缩略图、点开即看。历史只收本插件发出的插话，主对话框里的聊天记录不算。
+
+读取状态与插话记录按会话落在 `~/.dsh/storages/dsh-steer/<sessionId>.json`：换窗口或重启应用后，「已读取」不会回退成「未读取」。
 
 ![指导浮层：插话历史标出在第几轮第几步被读取（✓ T1·S2）](https://raw.githubusercontent.com/lyonleeeee/dsh-steer/HEAD/assets/screenshot-2-guidance-history.png)
 
@@ -85,7 +87,7 @@ dsh plugin --profile <profile> add github:lyonleeeee/dsh-steer
 npm test
 ```
 
-40 个用例，覆盖状态机（含步切换归零）、附件链路（含宿主不支持时的 501 分支）、路由错误码、语言处理，以及客户端的纯显示逻辑。零依赖，跑在 `node --test` 上。
+45 个用例，覆盖状态机（含步切换归零）、附件链路（含宿主不支持时的 501 分支）、读取状态落盘与重启恢复、路由错误码、语言处理，以及客户端的纯显示逻辑。零依赖，跑在 `node --test` 上。
 
 ## 刻意不做的事
 
