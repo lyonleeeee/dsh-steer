@@ -140,3 +140,15 @@ test('markOf：claimed 但不知道第几轮（回填的老条目）→ 显示�
   assert.equal(c.cls, 'ok')
   assert.equal(c.mark, L.read)
 })
+
+test('附件查看器：走 portal 挂 body、z-index 高于指导框、点图片不关闭（静态回归）', () => {
+  // 1) 必须 createPortal 到 document.body（留在 wrap 里会被玻璃头部的 stacking context 裁掉）
+  assert.match(clientSrc, /ReactDOM\.createPortal\(R\('div', \{\s*className: 'dsh-steer-viewer'/)
+  assert.match(clientSrc, /dsh-steer-viewer'[\s\S]{0,600}document\.body\)/)
+  // 2) z-index 必须高于 pop/shell，否则被指导框压住
+  const zi = Number((clientSrc.match(/dsh-steer-viewer \{ position:fixed; inset:0; z-index:(\d+)/) || [])[1])
+  const shellZi = Number((clientSrc.match(/\.dsh-steer-shell \{ z-index:(\d+)/) || [])[1])
+  assert.ok(zi > shellZi, `viewer z-index ${zi} 必须 > shell ${shellZi}`)
+  // 3) 点图片本身不触发关闭（旧的冒泡问题：点图即关 = 看起来打不开）
+  assert.match(clientSrc, /onClick: \(e\) => e\.stopPropagation\(\),\s*\/\/ 点图片本身不关/)
+})
